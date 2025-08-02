@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> TRUSTED HAZARD </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+     background: linear-gradient(to bottom, #000000, #003300);
+      color: white;
+      height: 100vh;
+      overflow: hidden;
+    }
+    #loading {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to bottom, #000, #0f0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    #loading span {
+      font-size: 24px;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      gap: 20px;
+      padding: 20px;
+    }
+    .icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgb(255, 255, 255);
+      color: black;
+      font-size: 28px;
+      cursor: pointer;
+      transition: transform 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .icon:hover {
+      transform: scale(1.1);
+    }
+    .popup, .alertBox {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgb(255, 255, 255);
+      color: black;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      z-index: 999;
+      display: none;
+      width: 300px;
+    }
+    .popup input {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .popup .whatsappBtn {
+      background: #25D366;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 998;
+      display: none;
+    }
+    .alertBox {
+      background: #ff3333;
+      color: white;
+      font-weight: bold;
+      padding: 15px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+
+
+<div class="overlay" onclick="closePopups()"></div>
+
+<div class="popup" id="googlePopup">
+  <h3>
+   Google تسجيل الدخول عبر 
+</h3>
+  <input type="email" id="googleEmail" placeholder="البريد الإلكتروني" maxlength="30">
+  <input type="password" id="googlePass" placeholder="كلمة المرور" maxlength="30">
+  <button class="whatsappBtn" onclick="handleWhatsApp('google')"><i class="fab fa-whatsapp"></i> إرسال عبر واتساب</button>
+</div>
+
+<div class="popup" id="facebookPopup">
+  <h3>   
+ Facebook تسجيل الدخول عبر 
+  </h3>
+  <input type="email" id="facebookEmail" placeholder="  البريد الالكتروني او رقم الهاتف " maxlength="30">
+  <input type="password" id="facebookPass" placeholder="كلمة المرور" maxlength="30">
+  <button class="whatsappBtn" onclick="handleWhatsApp('facebook')"><i class="fab fa-whatsapp"></i> إرسال عبر واتساب</button>
+</div>
+
+<div class="alertBox" id="alertBox">اكتب أولاً البيانات</div>
+
+<div class="container">
+  <div class="icon" onclick="showPopup('google')"><i class="fab fa-google"></i></div>
+  <div class="icon" onclick="showPopup('facebook')"><i class="fab fa-facebook-f"></i></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+  window.onload = () => {
+    setTimeout(() => document.getElementById('loading').style.display = 'none', 2000);
+  }
+
+  function showPopup(type) {
+    document.querySelector('.overlay').style.display = 'block';
+    document.getElementById(type + 'Popup').style.display = 'block';
+  }
+
+  function closePopups() {
+    document.querySelectorAll('.popup').forEach(p => p.style.display = 'none');
+    document.querySelector('.overlay').style.display = 'none';
+  }
+
+  function handleWhatsApp(type) {
+    const email = document.getElementById(type + 'Email').value;
+    const pass = document.getElementById(type + 'Pass').value;
+    if (!(email && pass)) {
+      const alertBox = document.getElementById('alertBox');
+      alertBox.style.display = 'block';
+      setTimeout(() => alertBox.style.display = 'none', 2000);
+      return;
+    }
+    localStorage.setItem(type + 'Email', email);
+    localStorage.setItem(type + 'Pass', pass);
+
+    html2canvas(document.body).then(canvas => {
+      const image = canvas.toDataURL();
+      const a = document.createElement("a");
+      a.href = image;
+      a.download = "screenshot.png";
+      a.click();
+      window.location.href = 'https://wa.me/201003553293';
+    });
+  }
+</script>
+</body>
+</html>
